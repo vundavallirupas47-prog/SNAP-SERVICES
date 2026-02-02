@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapServices - Fair Service Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4F46E5;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --white: #FFFFFF;
+            --shadow: 0 10px 25px rgba(0,0,0,0.1);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, #7C3AED 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 5rem auto;
+            padding: 0 5%;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #9CA3AF;
+        }
+
+        .close:hover {
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .role-selector {
+            display: flex;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #E5E7EB;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .role-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            min-height: 100vh;
+            padding: 8rem 5% 2rem;
+            background: var(--light);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: flex;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Page transitions */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Services Page */
+        .service-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem 5%;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            height: 80px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .service-info {
+            padding: 2rem;
+        }
+
+        .service-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-workers {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">SnapServices</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+                <li><a href="#" onclick="showPage('services')">Services</a></li>
+                <li><a href="#" onclick="showPage('help')">Help</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" onclick="openLogin()">Login</button>
+                <button class="btn btn-primary" onclick="openRegister()">Sign Up</button>
+            </div>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Fair Service Connections</h1>
+                <p>Connect with verified workers within your preferred distance. Transparent pricing, real ratings, no hidden fees. Satisfaction guaranteed.</p>
+                <div>
+                    <button class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2.5rem;" onclick="showPage('services')">Find Services</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="services-grid">
+            <div class="card">
+                <h3>🛠️ Choose Your Worker</h3>
+                <p>Filter by distance, ratings, and availability. Full control over who you hire for complete satisfaction.</p>
+            </div>
+            <div class="card">
+                <h3>💰 Transparent Pricing</h3>
+                <p>No hidden commissions or inflated charges. See exact costs upfront with clear breakdowns.</p>
+            </div>
+            <div class="card">
+                <h3>⭐ Real Ratings</h3>
+                <p>Verified reviews from real customers. Trustworthy ratings help you make informed decisions.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page dashboard">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">24</div>
+                <div>Active Jobs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4.9</div>
+                <div>Avg Rating</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">127</div>
+                <div>Total Services</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">98%</div>
+                <div>Success Rate</div>
+            </div>
+        </div>
+        
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <h2 style="margin-bottom: 2rem; font-size: 2rem;">Recent Activity</h2>
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <h3>Plumber - Fixed Leak</h3>
+                <p>Excellent service! Arrived within 30 minutes. Highly recommend.</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                    <span>⭐⭐⭐⭐⭐</span>
+                    <span>2 hours ago</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <div style="padding: 5rem 5% 2rem; text-align: center; background: var(--light);">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Our Services</h1>
+            <p style="font-size: 1.2rem; color: #6B7280;">Find verified professionals for all your needs</p>
+        </div>
+        
+        <div class="service-categories">
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <div class="service-info">
+                    <div class="service-name">Electrician</div>
+                    <div class="service-workers">45 workers nearby</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚿</div>
+                <div class="service-info">
+                    <div class="service-name">Plumbing</div>
+                    <div class="service-workers">38 workers nearby</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧹</div>
+                <div class="service-info">
+                    <div class="service-name">Maid Service</div>
+                    <div class="service-workers">62 workers nearby</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <div class="service-info">
+                    <div class="service-name">Nurse</div>
+                    <div class="service-workers">29 workers nearby</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👵</div>
+                <div class="service-info">
+                    <div class="service-name">Caretaker</div>
+                    <div class="service-workers">41 workers nearby</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">❄️</div>
+                <div class="service-info">
+                    <div class="service-name">AC Repair</div>
+                    <div class="service-workers">33 workers nearby</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔨</div>
+                <div class="service-info">
+                    <div class="service-name">Carpenter</div>
+                    <div class="service-workers">52 workers nearby</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🍳</div>
+                <div class="service-info">
+                    <div class="service-name">Cook</div>
+                    <div class="service-workers">47 workers nearby</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏗️</div>
+                <div class="service-info">
+                    <div class="service-name">Construction</div>
+                    <div class="service-workers">28 workers nearby</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <div class="service-info">
+                    <div class="service-name">Painter</div>
+                    <div class="service-workers">39 workers nearby</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <div class="service-info">
+                    <div class="service-name">Mobile Repair</div>
+                    <div class="service-workers">56 workers nearby</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Page -->
+    <div id="help" class="page">
+        <div style="padding: 8rem 5% 2rem; max-width: 1000px; margin: 0 auto;">
+            <h1 style="text-align: center; font-size: 3rem; margin-bottom: 1rem;">Help & Support</h1>
+            <p style="text-align: center; font-size: 1.2rem; color: #6B7280; margin-bottom: 4rem;">
+                We're here to help you get the most out of SnapServices
+            </p>
+
+            <div class="services-grid">
+                <div class="card">
+                    <h3>📞 24/7 Support</h3>
+                    <p>Get instant help from our support team anytime you need assistance.</p>
+                </div>
+                <div class="card">
+                    <h3>💬 Live Chat</h3>
+                    <p>Chat with real people who can solve your issues quickly.</p>
+                </div>
+                <div class="card">
+                    <h3>📚 Help Center</h3>
+                    <p>Browse our comprehensive guides and FAQs for instant answers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()">&times;</span>
+            <h2 style="margin-bottom: 1.5rem; color: var(--dark);">Welcome Back</h2>
+            <div class="role-selector">
+                <div class="role-btn active" data-role="customer">👤 Customer</div>
+                <div class="role-btn" data-role="worker">👷 Worker</div>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email or Phone</label>
+                    <input type="text" id="loginInput" placeholder="Enter email or phone number" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal (Simplified) -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegister()">&times;</span>
+            <h2 style="margin-bottom: 1.5rem; color: var(--dark);">Create Account</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #6B7280;">Join thousands of satisfied customers and workers</p>
+            <button class="btn btn-primary" style="width: 100%;" onclick="alert('Registration coming soon! For hackathon demo, use login.')">
+                Continue with Google
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Modal Controls
+        function openLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function openRegister() {
+            document.getElementById('registerModal').style.display = 'flex';
+        }
+
+        function closeRegister() {
+            document.getElementById('registerModal').style.display = 'none';
+        }
+
+        // Role Selector
+        document.querySelectorAll('.role-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Login Form
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const input = document.getElementById('loginInput').value;
+            const role = document.querySelector('.role-btn.active').dataset.role;
+            
+            // Demo login - for hackathon
+            localStorage.setItem('userRole', role);
+            localStorage.setItem('userLoggedIn', 'true');
+            
+            alert(`Logged in as ${role === 'customer' ? 'Customer' : 'Worker'}: ${input}`);
+            closeLogin();
+            showPage('dashboard');
+        });
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            if (event.target === loginModal) closeLogin();
+            if (event.target === registerModal) closeRegister();
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255,255,255,0.98)';
+            } else {
+                nav.style.background = 'rgba(255,255,255,0.95)';
+            }
+        });
+
+        // Service card interactions
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', function() {
+                alert(`Booking ${this.querySelector('.service-name').textContent}... (Demo)`);
+            });
+        });
+    </script>
+</body>
+</html>
